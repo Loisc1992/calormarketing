@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calor Marketing — Prijzen & Diensten</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red:        #C1370A;
+  --red-dark:   #9E2C08;
+  --cream:      #FAF7F2;
+  --cream-dark: #F2EDE4;
+  --ink:        #1A1614;
+  --ink-60:     #7A6E68;
+  --ink-20:     #DDD8D2;
+  --gold:       #B8832A;
+  --gold-light: #F5EDD8;
+  --white:      #FFFFFF;
+
+  /* On-dark readable colors — no opacity tricks */
+  --ondark-title:   #FFFFFF;
+  --ondark-body:    #D8D0C6;
+  --ondark-muted:   #A89E94;
+  --ondark-accent:  #FF7A4A;
+  --ondark-divider: #3A3430;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 64px;
+  background: rgba(250,247,242,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--ink-20);
+}
+.nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-60); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--red); }
+
+/* HERO */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 48px 80px; overflow: hidden; background: var(--ink);
+}
+.hero-bg-text {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-family: 'Playfair Display', serif; font-size: clamp(180px,28vw,340px);
+  font-weight: 900; color: rgba(255,255,255,0.03);
+  white-space: nowrap; pointer-events: none; user-select: none;
+}
+.hero-label {
+  font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--red);
+  margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+.hero-label::before { content: ''; width: 32px; height: 1px; background: var(--red); }
+.hero-title {
+  font-family: 'Playfair Display', serif; font-size: clamp(52px,8vw,96px);
+  font-weight: 900; line-height: 0.95; color: var(--ondark-title);
+  margin-bottom: 40px; animation: fadeUp 0.7s ease 0.2s both;
+}
+.hero-title em { font-style: italic; color: var(--red); }
+.hero-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; animation: fadeUp 0.7s ease 0.35s both; }
+.hero-desc { font-size: 15px; color: var(--ondark-body); line-height: 1.7; max-width: 380px; font-weight: 300; }
+.hero-promo { border: 1px solid rgba(193,55,10,0.6); background: rgba(193,55,10,0.12); padding: 20px 28px; min-width: 280px; }
+.hero-promo-tag { font-family: 'Syne', sans-serif; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ondark-accent); margin-bottom: 8px; }
+.hero-promo-text { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--ondark-title); line-height: 1.3; margin-bottom: 6px; }
+.hero-promo-sub { font-size: 11px; color: var(--ondark-body); line-height: 1.5; }
+
+/* SECTIONS */
+.section { padding: 96px 48px; background: var(--cream); }
+.section-alt { background: var(--cream-dark); }
+.section-dark { background: var(--ink); }
+
+.section-header { display: flex; align-items: baseline; gap: 0; margin-bottom: 64px; border-bottom: 1px solid var(--ink-20); padding-bottom: 24px; }
+.section-header.light { border-color: var(--ondark-divider); }
+.section-num { font-family: 'Playfair Display', serif; font-size: 13px; color: var(--red); margin-right: 24px; font-style: italic; flex-shrink: 0; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px,4vw,44px); font-weight: 700; line-height: 1.1; color: var(--ink); }
+.section-title.light { color: var(--ondark-title); }
+.section-sub { font-family: 'Syne', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-60); margin-left: auto; align-self: center; }
+.section-sub.light { color: var(--ondark-muted); }
+
+/* CARDS */
+.cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+.card { background: var(--white); padding: 40px 36px 36px; position: relative; transition: transform 0.3s ease; }
+.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--ink-20); transition: background 0.3s; }
+.card:hover { transform: translateY(-4px); }
+.card:hover::before { background: var(--red); }
+.card.featured { background: var(--red); }
+.card.featured::before { background: var(--red-dark); }
+
+.card-badge { font-family: 'Syne', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white); background: var(--ink); display: inline-block; padding: 4px 10px; margin-bottom: 20px; }
+.card-tier { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
+.card.featured .card-tier { color: #FFCDB8; }
+.card-price { font-family: 'Playfair Display', serif; font-size: clamp(32px,4vw,44px); font-weight: 700; color: var(--ink); line-height: 1; margin-bottom: 4px; }
+.card.featured .card-price { color: var(--white); }
+.card-suffix { font-size: 11px; color: var(--ink-60); margin-bottom: 16px; }
+.card.featured .card-suffix { color: #FFCDB8; }
+.card-desc { font-size: 12px; color: var(--ink-60); line-height: 1.6; margin-bottom: 24px; font-weight: 300; }
+.card.featured .card-desc { color: #F5DDD5; }
+.card-divider { height: 1px; background: var(--ink-20); margin-bottom: 20px; }
+.card.featured .card-divider { background: rgba(255,255,255,0.25); }
+.card-list { list-style: none; }
+.card-list li { font-size: 12px; color: var(--ink); padding: 5px 0 5px 16px; position: relative; line-height: 1.4; }
+.card.featured .card-list li { color: #FFFFFF; }
+.card-list li::before { content: ''; position: absolute; left: 0; top: 12px; width: 8px; height: 1px; background: var(--gold); }
+.card.featured .card-list li::before { background: #FFCDB8; }
+.card-note { margin-top: 16px; padding: 10px 12px; background: var(--gold-light); font-size: 11px; color: var(--gold); line-height: 1.5; font-style: italic; }
+.card.featured .card-note { background: rgba(255,255,255,0.18); color: #FFFFFF; }
+.card-cta { display: block; margin-top: 28px; padding: 13px 20px; font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; text-decoration: none; border: 1px solid var(--ink-20); color: var(--ink); transition: all 0.2s; cursor: pointer; }
+.card-cta:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.card.featured .card-cta { border-color: rgba(255,255,255,0.5); color: var(--white); background: rgba(255,255,255,0.12); }
+.card.featured .card-cta:hover { background: var(--white); color: var(--red); border-color: var(--white); }
+
+/* Dark-bg cards (CRO section) */
+.card-dark { background: #241E1A; border: 1px solid #3A3430; padding: 40px 36px 36px; position: relative; transition: transform 0.3s; }
+.card-dark:hover { transform: translateY(-4px); }
+.card-dark::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #3A3430; transition: background 0.3s; }
+.card-dark:hover::before { background: var(--red); }
+.card-dark .card-tier { color: var(--red); }
+.card-dark .card-price { color: var(--ondark-title); }
+.card-dark .card-suffix { color: var(--ondark-muted); }
+.card-dark .card-desc { color: var(--ondark-body); }
+.card-dark .card-divider { background: #3A3430; }
+.card-dark .card-list li { color: var(--ondark-body); }
+.card-dark .card-list li::before { background: var(--gold); }
+.card-dark .card-note { background: rgba(184,131,42,0.18); color: #E8C070; }
+.card-dark .card-cta { border-color: #4A4440; color: var(--ondark-body); }
+.card-dark .card-cta:hover { background: var(--white); color: var(--ink); border-color: var(--white); }
+
+/* EMAIL FUNNEL */
+.email-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--ink-20); }
+.email-left { background: var(--red); padding: 72px 56px; display: flex; flex-direction: column; justify-content: center; }
+.email-right { background: var(--white); padding: 72px 56px; }
+.email-eyebrow { font-family: 'Syne', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #FFCDB8; margin-bottom: 20px; }
+.email-title { font-family: 'Playfair Display', serif; font-size: clamp(36px,5vw,60px); font-weight: 900; color: var(--white); line-height: 1; margin-bottom: 16px; }
+.email-price-tag { font-family: 'Playfair Display', serif; font-size: clamp(48px,6vw,72px); font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 8px; }
+.email-price-sub { font-size: 13px; color: #FFCDB8; margin-bottom: 32px; }
+.email-tagline { font-size: 14px; color: #F5DDD5; line-height: 1.6; font-style: italic; border-left: 2px solid rgba(255,255,255,0.35); padding-left: 16px; }
+.email-right-title { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-bottom: 28px; padding-bottom: 12px; border-bottom: 1px solid var(--ink-20); }
+.email-items { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.email-item { padding: 12px 0; border-bottom: 1px solid var(--ink-20); font-size: 13px; color: var(--ink); display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
+.email-item::before { content: '—'; color: var(--gold); font-weight: 700; flex-shrink: 0; font-size: 11px; margin-top: 1px; }
+.email-note { margin-top: 28px; padding: 16px 20px; background: var(--gold-light); font-size: 12px; color: var(--gold); line-height: 1.6; font-style: italic; }
+
+/* NOTE STRIP */
+.note-strip { background: var(--red); padding: 14px 48px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.note-strip span { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #FFCDB8; }
+.note-strip strong { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white); }
+.dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.4); flex-shrink: 0; }
+
+/* CRO SECTION */
+.cro-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-bottom: 64px; align-items: end; }
+.cro-headline { font-family: 'Playfair Display', serif; font-size: clamp(24px,3vw,36px); font-weight: 700; line-height: 1.2; color: var(--ondark-title); }
+.cro-headline em { font-style: italic; color: var(--red); }
+.cro-body { font-size: 14px; color: var(--ondark-body); line-height: 1.8; font-weight: 300; }
+.cro-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+.why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; margin-top: 64px; }
+.why-item { background: #241E1A; padding: 28px 24px; text-align: center; transition: background 0.2s; }
+.why-item:hover { background: rgba(193,55,10,0.2); }
+.why-num { font-family: 'Playfair Display', serif; font-size: 10px; font-style: italic; color: var(--red); margin-bottom: 12px; }
+.why-text { font-size: 13px; color: var(--ondark-body); line-height: 1.5; }
+
+/* INFO BLOCKS */
+.info-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; background: var(--ink-20); }
+.info-block { background: var(--white); padding: 40px; }
+.info-label { font-family: 'Syne', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
+.info-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.info-price { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--gold); margin-bottom: 16px; }
+.info-rule { height: 1px; background: var(--ink-20); margin-bottom: 16px; }
+.info-body { font-size: 13px; color: var(--ink-60); line-height: 1.75; font-weight: 300; }
+
+/* FOOTER */
+footer { background: var(--ink); padding: 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.footer-brand { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--white); }
+.footer-brand span { color: var(--red); font-style: italic; }
+.footer-note { font-size: 11px; color: var(--ondark-muted); text-align: right; line-height: 1.6; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hero, .section { padding-left: 24px; padding-right: 24px; }
+  .cards, .cro-cards { grid-template-columns: 1fr; }
+  .email-hero { grid-template-columns: 1fr; }
+  .cro-intro { grid-template-columns: 1fr; gap: 24px; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .info-grid { grid-template-columns: 1fr; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; }
+  footer { flex-direction: column; text-align: center; }
+  .footer-note { text-align: center; }
+  .note-strip { padding: 12px 24px; }
+}
+</style>
+</head>
+<body>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Calor Marketing</div>
+  <ul class="nav-links">
+    <li><a href="#google">Google Ads</a></li>
+    <li><a href="#meta">Meta Ads</a></li>
+    <li><a href="#social">Social Media</a></li>
+    <li><a href="#email">E-Mail</a></li>
+    <li><a href="#cro">CRO</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">CALOR</div>
+  <div class="hero-label">Prijzen & Diensten</div>
+  <h1 class="hero-title">
+    Online Advertising<br>
+    <em>& Growth</em><br>
+    Pakketten
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">Strategisch, transparant en gericht op duurzame groei. Kies het pakket dat past bij jouw doelen, budget en groeifase.</p>
+    <div class="hero-promo">
+      <div class="hero-promo-tag">Actie — alle pakketten</div>
+      <div class="hero-promo-text">Eerste maand advertentiebeheer gratis</div>
+      <div class="hero-promo-sub">Bij afname van een traject van 3 maanden<br>Minimale looptijd 3 maanden · Daarna maandelijks opzegbaar</div>
+    </div>
+  </div>
+</section>
+
+<!-- GOOGLE ADS -->
+<section class="section" id="google">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Google Ads</h2>
+    <span class="section-sub">Online Advertising</span>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-tier">Start</div>
+      <div class="card-price">€ 347</div>
+      <div class="card-suffix">/ maand excl. btw</div>
+      <div class="card-desc">Voor kleine bedrijven die willen starten met online zichtbaarheid via Google.</div>
+      <div class="card-divider"></div>
+      <ul class="card-list">
+        <li>Strategie & doelstellingen bepalen</li>
+        <li>Google Ads account inrichten</li>
+        <li>Zoekwoordonderzoek</li>
+        <li>Opzetten campagnes</li>
+        <li>Schrijven advertentieteksten</li>
+        <li>Basis tracking controle</li>
+        <li>Tot 2 campagnes / 8 advertentiegroepen</li>
+        <li>1 optimalisatieronde per maand</li>
+      </ul>
+      <a href="#" class="card-cta">Aanvragen</a>
+    </div>
+
+    <div class="card featured">
+      <div class="card-badge">Meest gekozen</div>
+      <div class="card-tier">Growth</div>
+      <div class="card-price">€ 597</div>
+      <div class="card-suffix">/ maand excl. btw</div>
+      <div class="card-desc">Voor bedrijven die actief leads of verkopen willen genereren.</div>
+      <div class="card-divider"></div>
+      <ul class="card-list">
+        <li>Alles uit Start</li>
+        <li>Uitgebreidere campagnestructuur</li>
+        <li>Meer targeting & testmogelijkheden</li>
+        <li>Conversiegerichte optimalisatie</li>
+        <li>Meerdere advertentievariaties</li>
+        <li>Strategisch meedenken</li>
+        <li>Tot 4 campagnes / 20 advertentiegroepen</li>
+        <li>2 optimalisatierondes per maand</li>
+        <li>Maandelijkse rapportage</li>
+      </ul>
+      <a href="#" class="card-cta">Aanvragen</a>
+    </div>
+
+    <div class="card">
+      <div class="card-tier">Scale</div>
+      <div class="card-price">€ 997</div>
+      <div class="card-suffix">/ maand excl. btw</div>
+      <div class="card-desc">Voor bedrijven die actief willen opschalen.</div>
+      <div class="card-divider"></div>
+      <ul class="card-list">
+        <li>Alles uit Growth</li>
+        <li>Advanced optimalisatie & testing</li>
+        <li>Zoekterm analyse & schaalstrategie</li>
+        <li>Conversiegericht sturen op data</li>
+        <li>Prioriteit support</li>
+        <li>Uitgebreide rapportage & strategie</li>
+        <li>Tot 8 campagnes / 40 advertentiegroepen</li>
+        <li>Doorlopende optimalisatie</li>
+      </ul>
+      <a href="#" class="card-cta">Aanvragen</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- META ADS -->
+<section class="section section-alt" id="meta">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Meta Ads</h2>
+    <span class="section-sub">Instagram & Facebook</span>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-tier">Start</div>
+      <div class="card-price">€ 497</div>
+      <div class="card-suffix">/ maand excl. btw</div>
+      <div class="card-desc">Zichtbaar groeien via Instagram & Facebook advertenties.</div>
+      <div class="card-divider"></div>
+      <ul class="card-list">
+        <li>Strategie & doelstellingen bepalen</li>
+        <li>Meta Ads account inrichten</li>
+        <li>Opzetten campagnes</li>
+        <li>Schrijven advertentieteksten</li>
+        <li>Optimaliseren bestaande creatives</li>
+        <li>Meta Pixel controle</li>
+        <li>Monitoring & optimalisatie</li>
+        <li>Tot 2 campagnes / 8 advertentiegroepen</li>
+        <li>Tot 4 uur campagnebeheer / maand</li>
+      </ul>
+      <a href="#" class="card-cta">Aanvragen</a>
+    </div>
+
+    <div class="card featured">
+      <div class="card-badge">Meest gekozen</div>
+      <div class="card-tier">Growth</div>
+      <div class="card-price">€ 797</div>
+      <div class="card-suffix">/ maand excl. btw</div>
+      <div class="card-desc">Structureel groeien via Meta Ads met uitgebreide strategie.</div>
+      <div class="card-divider"></div>
+      <ul class="card-list">
+        <li>Alles uit Start</li>
+        <li>Uitgebreidere campagnestructuur</li>
+        <li>Meerdere doelgroepen & advertentiehoeken testen</li>
+        <li>Conversie-optimalisatie & funnel analyse</li>
+        <li>Strategisch meedenken over groei</li>
+        <li>Maandelijkse adviescall</li>
+        <li>Tot 4 campagnes / 20 advertentiegroepen</li>
+        <li>Tot 8 uur campagnebeheer / maand</li>
+      </ul>
+      <a href="#" class="card-cta">Aanvragen</a>
+    </div>
+
+    <div class="card">
+      <div class="card-tier">Scale & Optimise</div>
+      <div class="card-price" style="font-size: clamp(24px,3vw,36px);">€ 1.497</div>
+      <div class="card-suffix">/ maand excl. btw</div>
+      <div class="card-desc">Voor bedrijven met een groter budget die willen opschalen.</div>
+      <div class="card-divider"></div>
+      <ul class="card-list">
+        <li>Alles uit Growth</li>
+        <li>Advanced scaling strategieën</li>
+        <li>Diepgaande A/B testing</li>
+        <li>CRO & funneloptimalisatie</li>
+        <li>Wekelijkse performance checks</li>
+        <li>Prioriteit support</li>
+        <li>Strategische groeisessies</li>
+        <li>Tot 8 campagnes / 40 advertentiegroepen</li>
+        <li>Tot 15 uur campagnebeheer / maand</li>
+      </ul>
+      <a href="#" class="card-cta">Aanvragen</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOCIAL MEDIA -->
+<section class="section" id="social">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Social Media</h2>
+    <span class="section-sub">Beheer & Content</span>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-tier">Start</div>
+      <div class="card-price">€ 397</div>
+      <div class="card-suffix">/ maand excl. btw</div>
+      <div class="card-desc">Consistent zichtbaar blijven op social media.</div>
+      <div class="card-divider"></div>
+      <ul class="card-list">
+        <li>1 social media kanaal</li>
+        <li>2 posts per week</li>
+        <li>2 stories per week</li>
+        <li>Content planning</li>
+        <li>Hashtag strategie</li>
+        <li>Schrijven van captions</li>
+        <li>Bewerken aangeleverde content</li>
+        <li>WhatsApp support binnen 48u</li>
+      </ul>
+      <a href="#" class="card-cta">Aanvragen</a>
+    </div>
+
+    <div class="card featured">
+      <div class="card-badge">Meest gekozen</div>
+      <div class="card-tier">Growth</div>
+      <div class="card-price">€ 697</div>
+      <div class="card-suffix">/ maand excl. btw</div>
+      <div class="card-desc">Social media actief inzetten voor groei en zichtbaarheid.</div>
+      <div class="card-divider"></div>
+      <ul class="card-list">
+        <li>1 social media kanaal</li>
+        <li>2 posts per week</li>
+        <li>1 reel / carousel per week</li>
+        <li>3–5 stories per week</li>
+        <li>Content planning</li>
+        <li>Conversiegerichte captions</li>
+        <li>Hashtag strategie</li>
+        <li>Kwartaalanalyse & adviescall</li>
+        <li>WhatsApp support binnen 48u</li>
+      </ul>
+      <a href="#" class="card-cta">Aanvragen</a>
+    </div>
+
+    <div class="card">
+      <div class="card-tier">Ultra</div>
+      <div class="card-price" style="font-size: clamp(24px,3vw,36px);">Vanaf € 1.297</div>
+      <div class="card-suffix">/ maand excl. btw</div>
+      <div class="card-desc">Social media volledig uitbesteden.</div>
+      <div class="card-divider"></div>
+      <ul class="card-list">
+        <li>2 social media kanalen</li>
+        <li>3 posts per week</li>
+        <li>2 reels / carousels per week</li>
+        <li>4–6 stories per week</li>
+        <li>Community management</li>
+        <li>Dagelijkse monitoring & engagement</li>
+        <li>Content planning</li>
+        <li>Maandelijkse analyses & strategiecall</li>
+        <li>Prioriteit support</li>
+      </ul>
+      <a href="#" class="card-cta">Aanvragen</a>
+    </div>
+
+  </div>
+  <p style="margin-top: 24px; font-size: 11px; color: var(--ink-60); text-align: center;">* Content creatie, fotografie en videografie zijn niet inbegrepen tenzij anders afgesproken.</p>
+</section>
+
+<!-- E-MAIL FUNNEL -->
+<div id="email">
+  <div class="note-strip">
+    <strong>E-Mail Funnel Setup</strong>
+    <div class="dot"></div>
+    <span>E-Mail Flow & Automatisering</span>
+    <div class="dot"></div>
+    <span>04</span>
+  </div>
+  <div class="email-hero">
+    <div class="email-left">
+      <div class="email-eyebrow">Eenmalige investering</div>
+      <div class="email-title">E-Mail<br>Funnel</div>
+      <div class="email-price-tag">€ 750</div>
+      <div class="email-price-sub">eenmalig, excl. btw</div>
+      <div class="email-tagline">Een sterke e-mailflow helpt je om meer omzet te halen uit bestaande bezoekers en klanten.</div>
+    </div>
+    <div class="email-right">
+      <div class="email-right-title">Inclusief</div>
+      <div class="email-items">
+        <div class="email-item">Koppeling met Shopify / webshop</div>
+        <div class="email-item">Aanmeldformulier nieuwsbrief</div>
+        <div class="email-item">Basis automatiseringen & koppelingen</div>
+        <div class="email-item">Welkomstflow / nurture sequence</div>
+        <div class="email-item">5 strategische e-mails</div>
+        <div class="email-item">Basis segmentatie & structuur</div>
+        <div class="email-item">Conversiegerichte copywriting</div>
+        <div class="email-item">E-mail marketing advies</div>
+      </div>
+      <div class="email-note">Perfect als aanvulling op Meta Ads en webshop optimalisatie.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CRO -->
+<section class="section section-dark" id="cro">
+  <div class="section-header light">
+    <span class="section-num">05</span>
+    <h2 class="section-title light">CRO & Webshop<br>Optimalisatie</h2>
+    <span class="section-sub light">Meer omzet uit bestaande bezoekers</span>
+  </div>
+
+  <div class="cro-intro">
+    <div class="cro-headline">Meer verkeer is pas interessant als je webshop ook <em>goed converteert.</em></div>
+    <div class="cro-body">De grootste winst zit vaak in wat er gebeurt ná de klik. Wij optimaliseren de volledige klantreis — niet alleen de advertenties.</div>
+  </div>
+
+  <div class="cro-cards">
+
+    <div class="card-dark">
+      <div class="card-tier">CRO Audit</div>
+      <div class="card-price">€ 897</div>
+      <div class="card-suffix" style="color: #ffffff;">eenmalig excl. btw</div>
+      <div class="card-desc" style="color: #ffffff;">Uitgebreide analyse van jouw webshop, klantreis en conversiepunten.</div>
+      <div class="card-divider"></div>
+      <ul class="card-list">
+        <li style="color: #ffffff;">Analyse homepage & structuur</li>
+        <li style="color: #ffffff;">Productpagina analyse</li>
+        <li style="color: #ffffff;">Mobiele gebruikerservaring check</li>
+        <li style="color: #ffffff;">Funnel & checkout analyse</li>
+        <li style="color: #ffffff;">CTA & conversiepsychologie analyse</li>
+        <li style="color: #ffffff;">Vertrouwen & social proof analyse</li>
+        <li style="color: #ffffff;">Advies voor upsells & bundels</li>
+        <li style="color: #ffffff;">Concrete verbeterpunten + prioriteiten</li>
+        <li style="color: #ffffff;">Video walkthrough / adviescall</li>
+      </ul>
+      <div class="card-note" >Ideaal als eerste stap vóór je gaat opschalen met advertenties.</div>
+      <a href="#" class="card-cta" style="border-color: #ffffff; color: var(--white);">Aanvragen</a>
+    </div>
+
+    <div class="card featured">
+      <div class="card-badge">Populairste keuze</div>
+      <div class="card-tier">CRO Optimalisatie</div>
+      <div class="card-price" style="font-size: clamp(24px,3vw,36px);">Vanaf € 1.997</div>
+      <div class="card-suffix">excl. btw</div>
+      <div class="card-desc">Strategische optimalisatie voor meer conversies en hogere orderwaardes.</div>
+      <div class="card-divider"></div>
+      <ul class="card-list">
+        <li>Homepage optimalisatie</li>
+        <li>Productpagina optimalisatie</li>
+        <li>Conversiegerichte structuur</li>
+        <li>Mobiele optimalisatie</li>
+        <li>Verbeteren van call-to-actions</li>
+        <li>Sticky add-to-cart optimalisatie</li>
+        <li>Bundels & upsell strategie</li>
+        <li>Social proof implementatie</li>
+        <li>Navigatie & UX verbeteren</li>
+        <li>Implementatie van verbeterpunten</li>
+      </ul>
+      <a href="#" class="card-cta">Aanvragen</a>
+    </div>
+
+    <div class="card-dark">
+      <div class="card-tier">Growth Funnel Setup</div>
+      <div class="card-price" style="color: var(--white); font-size: clamp(24px,3vw,36px);">Vanaf € 3.500</div>
+      <div class="card-suffix" style="color: #ffffff;">excl. btw</div>
+      <div class="card-desc" style="color: #ffffff;">Voor merken die serieus willen doorgroeien als winstgevende advertentie-funnel.</div>
+      <div class="card-divider"></div>
+      <ul class="card-list">
+        <li style="color: #ffffff;">Volledige CRO optimalisatie</li>
+        <li style="color: #ffffff;">Funnel strategie</li>
+        <li style="color: #ffffff;">Hero offer & bundelstrategie</li>
+        <li style="color: #ffffff;">Positionering & messaging</li>
+        <li style="color: #ffffff;">Productstructuur optimalisatie</li>
+        <li style="color: #ffffff;">E-mailflow basis</li>
+        <li style="color: #ffffff;">Upsell & retentie strategie</li>
+        <li style="color: #ffffff;">Advertentie aansluiting verbeteren</li>
+        <li style="color: #ffffff;">Landingpage structuur</li>
+        <li style="color: #ffffff;">Data & tracking controle</li>
+        <li style="color: #ffffff;">Strategisch groeiplan</li>
+      </ul>
+      <div class="card-note" >Perfect voor merken die via Meta Ads winstgevender willen adverteren.</div>
+      <a href="#" class="card-cta" style="border-color: #ffffff; color: var(--white);">Aanvragen</a>
+    </div>
+
+  </div>
+
+  <div class="why-grid">
+    <div class="why-item"><div class="why-num">01</div><div class="why-text">Meer omzet uit hetzelfde verkeer</div></div>
+    <div class="why-item"><div class="why-num">02</div><div class="why-text">Lagere advertentiekosten per sale</div></div>
+    <div class="why-item"><div class="why-num">03</div><div class="why-text">Hogere winstgevendheid</div></div>
+    <div class="why-item"><div class="why-num">04</div><div class="why-text">Betere schaalbaarheid</div></div>
+  </div>
+</section>
+
+<!-- GOED OM TE WETEN -->
+<section class="section section-alt">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Goed om te weten</h2>
+  </div>
+  <div class="info-grid">
+    <div class="info-block">
+      <div class="info-label">Voorwaarden</div>
+      <div class="info-title">Eerste maand gratis</div>
+      <div class="info-rule"></div>
+      <div class="info-body">Bij een traject van 3 maanden ontvang je de eerste maand advertentiebeheer gratis inbegrepen. Je betaalt dus alleen maand 2 en 3. Minimale looptijd: 3 maanden. Daarna maandelijks opzegbaar.</div>
+    </div>
+    <div class="info-block">
+      <div class="info-label">Setup — eenmalig</div>
+      <div class="info-title">Tracking setup</div>
+      <div class="info-price">€ 250 per kanaal</div>
+      <div class="info-rule"></div>
+      <div class="info-body">Niet inbegrepen wanneer tracking nog niet aanwezig is. Alleen inbegrepen bij het Scale (Google Ads) en Scale & Optimise (Meta Ads) pakket. Inclusief Meta Pixel, Google Tag, event tracking & conversies.</div>
+    </div>
+    <div class="info-block">
+      <div class="info-label">Content</div>
+      <div class="info-title">Content creatie</div>
+      <div class="info-rule"></div>
+      <div class="info-body">Fotografie en videografie zijn niet inbegrepen tenzij anders afgesproken. Content creatie kan als losse dienst worden toegevoegd aan elk pakket.</div>
+    </div>
+    <div class="info-block">
+      <div class="info-label">Alle prijzen</div>
+      <div class="info-title">Algemene voorwaarden</div>
+      <div class="info-rule"></div>
+      <div class="info-body">Alle prijzen zijn exclusief btw. Advertentiebudget is niet inbegrepen in de maandelijkse beheervergoeding. Na de minimale looptijd van 3 maanden zijn alle trajecten maandelijks opzegbaar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Calor <span>Marketing</span></div>
+  <div class="footer-note">
+    Alle prijzen exclusief btw · Advertentiebudget niet inbegrepen<br>
+    Minimale looptijd 3 maanden · Daarna maandelijks opzegbaar
+  </div>
+</footer>
+
+</body>
+</html>
